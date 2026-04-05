@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Manrope:wght@200;400;600;800&amp;family=Space+Grotesk:wght@300;500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#2a2a2a",
+                        "outline-variant": "#494456",
+                        "surface-tint": "#dab9ff",
+                        "surface-container-highest": "#353534",
+                        "on-tertiary-fixed-variant": "#004f58",
+                        "outline": "#948da2",
+                        "on-surface": "#e5e2e1",
+                        "tertiary-container": "#005d68",
+                        "tertiary-fixed-dim": "#00daf3",
+                        "error": "#ffb4ab",
+                        "on-secondary-container": "#005950",
+                        "primary-container": "#6c37a9",
+                        "inverse-primary": "#7743b5",
+                        "secondary-fixed": "#4ffbe6",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary": "#00363d",
+                        "surface-bright": "#3a3939",
+                        "on-primary-container": "#dbbbff",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-container-low": "#1c1b1b",
+                        "on-primary": "#460283",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary": "#003731",
+                        "primary-fixed": "#eedbff",
+                        "primary": "#dab9ff",
+                        "on-background": "#e5e2e1",
+                        "secondary-container": "#00d8c4",
+                        "error-container": "#93000a",
+                        "on-primary-fixed-variant": "#5e289b",
+                        "secondary-fixed-dim": "#17deca",
+                        "secondary": "#46f5e0",
+                        "background": "#131313",
+                        "surface-dim": "#131313",
+                        "on-tertiary-fixed": "#001f24",
+                        "on-error": "#690005",
+                        "surface": "#131313",
+                        "on-primary-fixed": "#2a0053",
+                        "tertiary": "#00daf3",
+                        "surface-container": "#201f1f",
+                        "surface-variant": "#353534",
+                        "on-surface-variant": "#cbc3d9",
+                        "on-secondary-fixed": "#00201c",
+                        "on-tertiary-container": "#00dcf5",
+                        "tertiary-fixed": "#9cf0ff",
+                        "primary-fixed-dim": "#dab9ff",
+                        "inverse-on-surface": "#313030",
+                        "on-secondary-fixed-variant": "#005048"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Space Grotesk"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            overflow-x: hidden;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-pane {
+            backdrop-filter: blur(20px);
+            background: rgba(28, 27, 27, 0.4);
+        }
+
+        .inner-glow {
+            box-shadow: inset 0 1px 0 0 rgba(218, 185, 255, 0.1);
+        }
+
+        .cyber-grid {
+            background-image: linear-gradient(rgba(218, 185, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(218, 185, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .horizontal-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .horizontal-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="font-body selection:bg-primary/30 selection:text-primary">
+    <!-- Top Navigation -->
+    <nav
+        class="fixed top-0 w-full z-50 bg-neutral-900/40 backdrop-blur-xl border-b border-[#dab9ff]/10 shadow-[inset_0_1px_0_0_rgba(218,185,255,0.1)] flex justify-between items-center px-12 py-6">
+        <div class="text-xl font-black tracking-tighter text-[#e5e2e1] font-headline">KINETIC_ETHER</div>
+        <div class="hidden md:flex gap-12">
+            <a class="font-headline tracking-tighter uppercase text-xs font-bold text-[#dab9ff] border-b-2 border-[#dab9ff] pb-1"
+                href="#work">WORK</a>
+            <a class="font-headline tracking-tighter uppercase text-xs font-bold text-[#cbc3d9]/70 hover:text-[#e5e2e1] transition-colors"
+                href="#stack">STACK</a>
+            <a class="font-headline tracking-tighter uppercase text-xs font-bold text-[#cbc3d9]/70 hover:text-[#e5e2e1] transition-colors"
+                href="#experience">EXPERIENCE</a>
+            <a class="font-headline tracking-tighter uppercase text-xs font-bold text-[#cbc3d9]/70 hover:text-[#e5e2e1] transition-colors"
+                href="#contact">CONTACT</a>
+        </div>
+        <button
+            class="font-headline tracking-tighter uppercase text-xs font-bold px-6 py-2 bg-primary/10 border border-primary/20 text-[#dab9ff] hover:bg-primary/20 transition-all active:scale-95">HIRE
+            ME</button>
+    </nav>
+    <main class="relative">
+        <!-- Hero Section -->
+        <section class="min-h-screen relative flex items-center justify-center overflow-hidden cyber-grid pt-20">
+            <!-- Background Elements -->
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-background to-background z-0"></div>
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-[120px]"></div>
+            <div class="relative z-10 container mx-auto px-12 grid lg:grid-cols-2 items-center gap-20">
+                <div class="space-y-8">
+                    <div
+                        class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high/50 border border-outline-variant/20 backdrop-blur-md">
+                        <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+                        <span class="text-xs font-label uppercase tracking-widest text-on-surface-variant">Available for
+                            projects</span>
+                    </div>
+                    <h1
+                        class="font-headline text-6xl md:text-8xl font-extrabold tracking-tighter leading-[0.9] text-on-surface">
+                        Hi, I'm <span class="text-primary italic">KINETIC</span> — I build immersive <span
+                            class="text-secondary underline decoration-secondary/30">3D web</span> experiences.
+                    </h1>
+                    <p class="text-xl text-on-surface-variant max-w-lg font-light leading-relaxed">
+                        Engineer of digital realities, bridging the gap between flat interfaces and volumetric
+                        interaction.
+                    </p>
+                    <div class="flex flex-wrap gap-6 pt-4">
+                        <button
+                            class="px-10 py-5 bg-gradient-to-r from-primary to-primary-container text-on-primary font-bold rounded-xl shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all hover:scale-[1.02] active:scale-95">Explore
+                            Work</button>
+                        <button
+                            class="px-10 py-5 bg-surface-container-high/40 backdrop-blur-xl border border-outline-variant/20 text-on-surface font-medium rounded-xl hover:bg-surface-container-high/60 transition-all">Download
+                            CV</button>
+                    </div>
+                </div>
+                <!-- 3D Placeholder -->
+                <div class="relative aspect-square flex items-center justify-center group">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-tr from-primary/30 to-secondary/30 rounded-full blur-[80px] animate-pulse">
+                    </div>
+                    <div class="w-80 h-80 relative">
+                        <img alt="3D Component"
+                            class="w-full h-full object-contain filter drop-shadow-[0_0_50px_rgba(218,185,255,0.4)]"
+                            data-alt="Hyper-realistic floating prismatic crystal sphere with iridescent light refractions on a dark void background"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7CNv-PJInXzJ9x7DwIQ92C6qZpUqL3THa11tetNTh1D6w26znImcodSR4ATBFmk3lm7LssRxPjiLPUt-tJvMBL2_i7tDVMu3jiACmhk-aoiYVbb5bcEPr1LsqezATr0WY_qNA41NtxfS-xXso34IcENvVCJErgdRfSEvFO-3TernmLIqdIQxi4gkxboaGBSbyIL4N0-Yx-7-Yw582ccPSAMvLW28TsiNJVBB05rEDjShvgamAAFn1qjBvthEkPH45M_s9N42oz-o" />
+                        <div
+                            class="absolute -bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-4 bg-surface-container-low/80 backdrop-blur-xl px-6 py-3 rounded-full border border-outline-variant/20">
+                            <span class="material-symbols-outlined text-secondary"
+                                style="font-variation-settings: 'FILL' 1;">view_in_ar</span>
+                            <span class="text-xs font-label uppercase tracking-tighter">Real-time Rendering</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- About Section -->
+        <section class="py-32 relative bg-surface-dim" id="stack">
+            <div class="container mx-auto px-12 grid lg:grid-cols-2 gap-24 items-center">
+                <div class="relative space-y-12">
+                    <div class="relative z-10 glass-pane p-12 rounded-xl border border-outline-variant/10 inner-glow">
+                        <h2 class="font-headline text-4xl font-bold mb-6 tracking-tighter">ENGINEERING DEPTH</h2>
+                        <p class="text-on-surface-variant leading-relaxed text-lg mb-8">
+                            My approach combines mathematical precision with artistic fluidity. I don't just write code;
+                            I architect environments where users can breathe, explore, and interact within the Z-axis.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-4 bg-surface-container-low rounded-xl">
+                                <span class="text-primary font-label text-2xl font-bold">08+</span>
+                                <p class="text-[10px] uppercase tracking-widest text-on-surface-variant/50">Years
+                                    Experience</p>
+                            </div>
+                            <div class="p-4 bg-surface-container-low rounded-xl">
+                                <span class="text-secondary font-label text-2xl font-bold">42+</span>
+                                <p class="text-[10px] uppercase tracking-widest text-on-surface-variant/50">Clients
+                                    Worldwide</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Layered backgrounds -->
+                    <div class="absolute -top-10 -left-10 w-full h-full bg-primary/5 rounded-xl -z-10 rotate-3"></div>
+                    <div
+                        class="absolute -bottom-6 -right-6 w-full h-full border border-secondary/10 rounded-xl -z-20 -rotate-2">
+                    </div>
+                </div>
+                <div class="space-y-8">
+                    <h3 class="font-label text-xs uppercase tracking-[0.3em] text-secondary">Core Stack</h3>
+                    <div class="flex flex-wrap gap-4">
+                        <div
+                            class="px-6 py-3 bg-surface-container-high rounded-full flex items-center gap-3 hover:bg-surface-container-highest transition-colors cursor-default">
+                            <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                            <span class="font-label text-sm uppercase">Three.js</span>
+                        </div>
+                        <div
+                            class="px-6 py-3 bg-surface-container-high rounded-full flex items-center gap-3 hover:bg-surface-container-highest transition-colors cursor-default">
+                            <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                            <span class="font-label text-sm uppercase">WebGL</span>
+                        </div>
+                        <div
+                            class="px-6 py-3 bg-surface-container-high rounded-full flex items-center gap-3 hover:bg-surface-container-highest transition-colors cursor-default">
+                            <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                            <span class="font-label text-sm uppercase">GLSL</span>
+                        </div>
+                        <div
+                            class="px-6 py-3 bg-surface-container-high rounded-full flex items-center gap-3 hover:bg-surface-container-highest transition-colors cursor-default">
+                            <span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                            <span class="font-label text-sm uppercase">React Three Fiber</span>
+                        </div>
+                        <div
+                            class="px-6 py-3 bg-surface-container-high rounded-full flex items-center gap-3 hover:bg-surface-container-highest transition-colors cursor-default">
+                            <span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+                            <span class="font-label text-sm uppercase">Next.js</span>
+                        </div>
+                        <div
+                            class="px-6 py-3 bg-surface-container-high rounded-full flex items-center gap-3 hover:bg-surface-container-highest transition-colors cursor-default">
+                            <span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                            <span class="font-label text-sm uppercase">WebGPU</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Projects Section -->
+        <section class="py-32 bg-surface" id="work">
+            <div class="container mx-auto px-12 mb-16 flex flex-col md:flex-row justify-between items-end gap-8">
+                <div class="space-y-4">
+                    <h2 class="font-headline text-5xl font-extrabold tracking-tighter">SELECTED WORKS</h2>
+                    <p class="text-on-surface-variant font-light">A curated collection of digital experiments.</p>
+                </div>
+                <div class="flex gap-4 p-2 bg-surface-container-low rounded-xl border border-outline-variant/10">
+                    <button
+                        class="px-6 py-2 bg-primary/20 text-primary rounded-lg text-xs font-label uppercase font-bold">All</button>
+                    <button
+                        class="px-6 py-2 text-on-surface-variant hover:text-on-surface transition-colors text-xs font-label uppercase">WebGL</button>
+                    <button
+                        class="px-6 py-2 text-on-surface-variant hover:text-on-surface transition-colors text-xs font-label uppercase">Experiments</button>
+                </div>
+            </div>
+            <div class="horizontal-scroll flex overflow-x-auto gap-8 px-12 pb-12 snap-x">
+                <!-- Project Card 1 -->
+                <div class="min-w-[400px] md:min-w-[600px] group snap-center">
+                    <div
+                        class="relative aspect-[16/10] bg-surface-container-high rounded-xl overflow-hidden mb-6 transition-transform duration-500 hover:scale-[0.98]">
+                        <img alt="Project One"
+                            class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
+                            data-alt="Abstract 3D digital landscape with neon fluid structures and glowing light trails in dark space"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJdcu5DjKC1dXAREh1sO95mfxUjRjABExJT8G3E_iQJ5SxQanjoqc2tu62XAmn_-YLrP6vURjhXtRRSUeWjpWNKHNz6aCmLK5ypddhH8Jy7WNpfukufQPHDBsLahDC6-auT0KcPDzx_zHYOPUE5WRR6mD6JK0-yJEtFRE5xwkU8lSZ882MaQLbwIT0TctDogmhKVA-5CbKqg19UPDthLd3rLWG6ibIgxRNy--hlmvx4OG43hshFNeAJCM5fWoQQfrg3Kg9yIhLvOk" />
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60">
+                        </div>
+                        <div class="absolute top-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <div
+                                class="w-12 h-12 rounded-full bg-secondary text-on-secondary flex items-center justify-center">
+                                <span class="material-symbols-outlined">arrow_outward</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3
+                                class="font-headline text-2xl font-bold tracking-tight mb-2 group-hover:text-primary transition-colors">
+                                NEON_ARCHIPELAGO</h3>
+                            <p class="text-on-surface-variant font-label text-xs uppercase tracking-widest">Procedural
+                                Generation / WebGL</p>
+                        </div>
+                        <span class="text-on-surface-variant font-label text-sm">2024</span>
+                    </div>
+                </div>
+                <!-- Project Card 2 -->
+                <div class="min-w-[400px] md:min-w-[600px] group snap-center">
+                    <div
+                        class="relative aspect-[16/10] bg-surface-container-high rounded-xl overflow-hidden mb-6 transition-transform duration-500 hover:scale-[0.98]">
+                        <img alt="Project Two"
+                            class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
+                            data-alt="Cinematic 3D planetary rendering with detailed terrain and atmospheric glow effect"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1LrtknbSfUAAey2T2n7dr-ocMwyOx1MvcVYMJTVzbdB0vLPd51AqdupxDrnEQDS02tWz2TkVVZ-u45_5AZYm_cPHQual7BkO3Xk9dVb2htbz4IhGHVVz-7Xizujf0_RqV0JP3A2kjnYKofWiUDpXtW-LkEo37r7B4Nfr-QnQMz3f0lfBDVEXqN6k2LWtENRqDUtaacHGV_Qe7C3xGSKmnDiz4Yx2Z_J9mN1uE-6crtnqpBNPm_OQl6zYgcahw1UIuZY8h_TDI_SQ" />
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60">
+                        </div>
+                        <div class="absolute top-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <div
+                                class="w-12 h-12 rounded-full bg-secondary text-on-secondary flex items-center justify-center">
+                                <span class="material-symbols-outlined">arrow_outward</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3
+                                class="font-headline text-2xl font-bold tracking-tight mb-2 group-hover:text-primary transition-colors">
+                                ORBITAL_VOICE</h3>
+                            <p class="text-on-surface-variant font-label text-xs uppercase tracking-widest">Audio
+                                Reactive / GSAP</p>
+                        </div>
+                        <span class="text-on-surface-variant font-label text-sm">2023</span>
+                    </div>
+                </div>
+                <!-- Project Card 3 -->
+                <div class="min-w-[400px] md:min-w-[600px] group snap-center">
+                    <div
+                        class="relative aspect-[16/10] bg-surface-container-high rounded-xl overflow-hidden mb-6 transition-transform duration-500 hover:scale-[0.98]">
+                        <img alt="Project Three"
+                            class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
+                            data-alt="Minimalist 3D architectural visualization with clean lines and dramatic lighting in high contrast"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCV8HfdmpQr6OrkJgk28ermm11gylptI8vU6i381LuRdO5HSsHfyGk7AQzlnQLtakTdnp4MD5tjnjolAzR0K5ajVBuDwvUdnJot9VZ2_JtoRlbsfjS5sUwta762wpaoAWuuELlFLm5HmIo2PVCDSoOQk5EpYm7iZyflW6JyipWhppy78fuE3TC5P5ruUmgx8BoRiwHpwObDPW6YyU2uciQg-cfjN9o-iGrEjjUz8VVcWvOngFyONMdaVqyZpz8zr96NaR0iFZGBgaU" />
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60">
+                        </div>
+                        <div class="absolute top-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <div
+                                class="w-12 h-12 rounded-full bg-secondary text-on-secondary flex items-center justify-center">
+                                <span class="material-symbols-outlined">arrow_outward</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3
+                                class="font-headline text-2xl font-bold tracking-tight mb-2 group-hover:text-primary transition-colors">
+                                SILICA_DREAMS</h3>
+                            <p class="text-on-surface-variant font-label text-xs uppercase tracking-widest">Interactive
+                                VR / A-Frame</p>
+                        </div>
+                        <span class="text-on-surface-variant font-label text-sm">2023</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Signature 3D Section -->
+        <section class="h-screen relative flex items-center justify-center overflow-hidden bg-surface-container-lowest">
+            <div class="absolute inset-0 z-0">
+                <div
+                    class="w-full h-full opacity-30 bg-[radial-gradient(circle_at_50%_50%,rgba(70,245,224,0.15),transparent_70%)]">
+                </div>
+                <div class="w-full h-full absolute inset-0 cyber-grid opacity-20"></div>
+            </div>
+            <div class="relative z-10 text-center space-y-6">
+                <h2
+                    class="font-headline text-7xl md:text-9xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-on-surface to-on-surface/20">
+                    THE VOID</h2>
+                <div class="flex flex-col items-center gap-4">
+                    <p class="font-label text-secondary uppercase tracking-[0.4em] text-sm">Interactive Experience</p>
+                    <div class="flex items-center gap-3 text-on-surface-variant">
+                        <span class="material-symbols-outlined animate-bounce">mouse</span>
+                        <span class="text-xs uppercase tracking-widest">Drag to explore scene</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Decorative Floating Elements -->
+            <div class="absolute top-1/4 left-1/4 w-4 h-4 bg-primary rotate-45 animate-pulse"></div>
+            <div class="absolute bottom-1/3 right-1/4 w-3 h-3 bg-secondary rounded-full"></div>
+            <div class="absolute top-1/2 right-1/3 w-2 h-2 bg-tertiary"></div>
+        </section>
+        <!-- Skills & Tech -->
+        <section class="py-32 bg-surface" id="experience">
+            <div class="container mx-auto px-12">
+                <div class="max-w-3xl mb-20">
+                    <h2 class="font-headline text-5xl font-extrabold tracking-tighter mb-6">TECHNICAL PROWESS</h2>
+                    <p class="text-xl text-on-surface-variant">Forging performance-critical applications with
+                        bleeding-edge technology.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div
+                        class="p-8 rounded-xl bg-surface-container-low border border-outline-variant/10 hover:border-primary/30 transition-all group">
+                        <div class="mb-6 flex justify-between items-center">
+                            <span class="material-symbols-outlined text-4xl text-primary"
+                                style="font-variation-settings: 'FILL' 1;">deployed_code</span>
+                            <span class="font-label text-primary font-bold">95%</span>
+                        </div>
+                        <h4 class="font-headline text-xl font-bold mb-2">3D Graphics</h4>
+                        <p class="text-sm text-on-surface-variant">Advanced shader programming and scene optimization
+                            for browser-based VR.</p>
+                    </div>
+                    <div
+                        class="p-8 rounded-xl bg-surface-container-low border border-outline-variant/10 hover:border-secondary/30 transition-all group">
+                        <div class="mb-6 flex justify-between items-center">
+                            <span class="material-symbols-outlined text-4xl text-secondary"
+                                style="font-variation-settings: 'FILL' 1;">terminal</span>
+                            <span class="font-label text-secondary font-bold">92%</span>
+                        </div>
+                        <h4 class="font-headline text-xl font-bold mb-2">Systems Architecture</h4>
+                        <p class="text-sm text-on-surface-variant">Scalable microservices and real-time data streaming
+                            architectures.</p>
+                    </div>
+                    <div
+                        class="p-8 rounded-xl bg-surface-container-low border border-outline-variant/10 hover:border-tertiary/30 transition-all group">
+                        <div class="mb-6 flex justify-between items-center">
+                            <span class="material-symbols-outlined text-4xl text-tertiary"
+                                style="font-variation-settings: 'FILL' 1;">view_quilt</span>
+                            <span class="font-label text-tertiary font-bold">88%</span>
+                        </div>
+                        <h4 class="font-headline text-xl font-bold mb-2">Creative Design</h4>
+                        <p class="text-sm text-on-surface-variant">Editorial-focused UI design with heavy emphasis on
+                            motion and depth.</p>
+                    </div>
+                    <div
+                        class="p-8 rounded-xl bg-surface-container-low border border-outline-variant/10 hover:border-primary/30 transition-all group">
+                        <div class="mb-6 flex justify-between items-center">
+                            <span class="material-symbols-outlined text-4xl text-on-primary-container"
+                                style="font-variation-settings: 'FILL' 1;">speed</span>
+                            <span class="font-label text-on-primary-container font-bold">98%</span>
+                        </div>
+                        <h4 class="font-headline text-xl font-bold mb-2">Performance</h4>
+                        <p class="text-sm text-on-surface-variant">Optimizing WebGL pipelines to maintain 60fps on
+                            mobile-first devices.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Contact Section -->
+        <section class="py-32 relative" id="contact">
+            <div class="absolute inset-0 bg-primary/5 -z-10"></div>
+            <div class="container mx-auto px-12 flex flex-col items-center">
+                <div
+                    class="max-w-4xl w-full glass-pane p-12 md:p-20 rounded-3xl border border-outline-variant/20 inner-glow relative overflow-hidden">
+                    <!-- Accent glow -->
+                    <div class="absolute -top-40 -right-40 w-96 h-96 bg-primary/10 rounded-full blur-[100px]"></div>
+                    <div class="relative z-10 grid md:grid-cols-2 gap-16">
+                        <div>
+                            <h2 class="font-headline text-5xl font-black tracking-tighter mb-8">LET'S BUILD <br /><span
+                                    class="text-secondary italic">THE FUTURE.</span></h2>
+                            <p class="text-on-surface-variant mb-12 leading-relaxed">
+                                Currently seeking opportunities to push the boundaries of the digital canvas. Let's
+                                create something unforgettable.
+                            </p>
+                            <div class="space-y-6">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center border border-outline-variant/20">
+                                        <span class="material-symbols-outlined text-sm text-primary">mail</span>
+                                    </div>
+                                    <span class="font-label text-sm">VOID@KINETICETHER.IO</span>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center border border-outline-variant/20">
+                                        <span
+                                            class="material-symbols-outlined text-sm text-secondary">location_on</span>
+                                    </div>
+                                    <span class="font-label text-sm uppercase">Berlin / Remote</span>
+                                </div>
+                            </div>
+                        </div>
+                        <form class="space-y-6">
+                            <div>
+                                <label
+                                    class="block font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-2">Identity</label>
+                                <input
+                                    class="w-full bg-surface-container-lowest border-0 border-b border-outline-variant/20 py-4 focus:ring-0 focus:border-tertiary transition-all placeholder:text-on-surface-variant/30 text-sm font-label uppercase"
+                                    placeholder="YOUR NAME" type="text" />
+                            </div>
+                            <div>
+                                <label
+                                    class="block font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-2">Frequency</label>
+                                <input
+                                    class="w-full bg-surface-container-lowest border-0 border-b border-outline-variant/20 py-4 focus:ring-0 focus:border-tertiary transition-all placeholder:text-on-surface-variant/30 text-sm font-label uppercase"
+                                    placeholder="YOUR EMAIL" type="email" />
+                            </div>
+                            <div>
+                                <label
+                                    class="block font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-2">Transmission</label>
+                                <textarea
+                                    class="w-full bg-surface-container-lowest border-0 border-b border-outline-variant/20 py-4 focus:ring-0 focus:border-tertiary transition-all placeholder:text-on-surface-variant/30 text-sm font-label uppercase resize-none"
+                                    placeholder="MESSAGE" rows="4"></textarea>
+                            </div>
+                            <button
+                                class="w-full py-5 bg-secondary text-on-secondary font-bold font-label uppercase text-xs tracking-widest rounded-xl hover:shadow-[0_0_30px_rgba(70,245,224,0.3)] transition-all transform hover:-translate-y-1">Initialize
+                                Connection</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-[#0e0e0e] w-full py-20 px-12 flex flex-col md:flex-row justify-between items-center gap-8">
+        <div class="font-['Space_Grotesk'] text-[10px] tracking-widest uppercase text-[#cbc3d9]/40">
+            © 2024 KINETIC ETHER. ENGINEERED IN THE VOID.
+        </div>
+        <div class="flex gap-10">
+            <a class="font-['Space_Grotesk'] text-[10px] tracking-widest uppercase text-[#cbc3d9]/40 hover:text-[#46f5e0] hover:shadow-[0_0_15px_rgba(70,245,224,0.3)] transition-all hover:translate-y-[-2px]"
+                href="#">GITHUB</a>
+            <a class="font-['Space_Grotesk'] text-[10px] tracking-widest uppercase text-[#cbc3d9]/40 hover:text-[#46f5e0] hover:shadow-[0_0_15px_rgba(70,245,224,0.3)] transition-all hover:translate-y-[-2px]"
+                href="#">TWITTER</a>
+            <a class="font-['Space_Grotesk'] text-[10px] tracking-widest uppercase text-[#cbc3d9]/40 hover:text-[#46f5e0] hover:shadow-[0_0_15px_rgba(70,245,224,0.3)] transition-all hover:translate-y-[-2px]"
+                href="#">LINKEDIN</a>
+            <a class="font-['Space_Grotesk'] text-[10px] tracking-widest uppercase text-[#cbc3d9]/40 hover:text-[#46f5e0] hover:shadow-[0_0_15px_rgba(70,245,224,0.3)] transition-all hover:translate-y-[-2px]"
+                href="#">DISCORD</a>
+        </div>
+    </footer>
+</body>
+
+</html>
